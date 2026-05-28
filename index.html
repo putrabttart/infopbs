@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Info Putra Btt Store</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Animasi kustom */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        
+        /* Mengamankan rasio aspek tautan agar ikon tidak penyok */
+        .link-icon-container {
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body id="main-bg" class="min-h-screen py-10 px-4 transition-colors duration-500">
+
+    <!-- Container Utama -->
+    <div class="max-w-md mx-auto bg-white/20 backdrop-blur-lg rounded-3xl shadow-2xl overflow-hidden p-6 sm:p-8 border border-white/30 animate-fade-in">
+        
+        <div class="flex flex-col items-center">
+            <!-- Profil -->
+            <div class="relative group mb-4">
+                <img 
+                    id="profile-avatar"
+                    src="" 
+                    alt="Profile Picture"
+                    class="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-4 border-white/50 shadow-xl bg-white/20"
+                    onerror="this.src='https://via.placeholder.com/150?text=Avatar'"
+                />
+            </div>
+            
+            <h1 id="profile-name" class="text-2xl sm:text-3xl font-bold text-white drop-shadow-md mb-2 text-center">
+                <!-- Nama akan dimuat via JS -->
+            </h1>
+            
+            <p id="profile-bio" class="text-white/90 text-center text-sm sm:text-base font-medium mb-8 max-w-[280px]">
+                <!-- Bio akan dimuat via JS -->
+            </p>
+
+            <!-- Container Tautan -->
+            <div id="links-container" class="w-full space-y-4">
+                <!-- Tautan akan dibuat secara dinamis via JS -->
+            </div>
+
+            <!-- Footer -->
+            <div class="mt-12 text-white/70 text-xs font-semibold tracking-wider">
+                Copyright PBS Digital Store
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ========================================== -->
+    <!-- BAGIAN PENGATURAN DATA (EDIT DI SINI) -->
+    <!-- ========================================== -->
+    <script>
+        // 1. PENGATURAN PROFIL
+        const profileData = {
+            name: "Putra Btt Store",
+            bio: "Layanan Penjualan Produk Digital Terlengkap",
+            avatar: "https://putrabttstore.web.id/logopbs.png",
+            
+            // Pilihan Tema Latar Belakang (Gunakan class Tailwind):
+            // - Ungu/Pink: "bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500"
+            // - Hijau/Biru: "bg-gradient-to-br from-teal-400 to-blue-500"
+            // - Gelap: "bg-gradient-to-br from-gray-900 to-gray-700"
+            // - Senja: "bg-gradient-to-br from-orange-400 to-rose-400"
+            theme: "bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500"
+        };
+
+        // 2. PENGATURAN DAFTAR TAUTAN
+        // Anda bisa mencari nama ikon di: https://fontawesome.com/v6/search?m=free
+        const linksData = [
+            // { 
+            //     title: "Website Store", 
+            //     url: "https://example.com", 
+            //     icon: "fas fa-globe" // Ikon Globe (Web)
+            // },
+            { 
+                title: "Website Store", 
+                url: "https://store.pbs.web.id/", 
+                icon: "fas fa-globe" // Ikon Instagram
+            },
+            { 
+                title: "Info Reseller", 
+                url: "https://pbs.web.id/", 
+                icon: "fa-solid fa-store" // Ikon LinkedIn
+            },
+            { 
+                title: "Demo Web Reseller", 
+                url: "https://pbs.web.id/dwistore", 
+                icon: "fas fa-globe" // Ikon GitHub
+            },
+            { 
+                title: "Instagram Store", 
+                url: "https://www.instagram.com/putrabttstore/", 
+                icon: "fab fa-instagram" // Ikon Youtube
+            },
+            {
+                title: "Kirim Email ke Saya",
+                url: "mailto:putrabttstore@email.com",
+                icon: "fas fa-envelope" // Ikon Email
+            }
+        ];
+
+        // ==========================================
+        // LOGIKA RENDER (TIDAK PERLU DIEDIT)
+        // ==========================================
+        
+        // Memuat Profil
+        document.getElementById('main-bg').className = `min-h-screen py-10 px-4 transition-colors duration-500 ${profileData.theme}`;
+        document.getElementById('profile-avatar').src = profileData.avatar;
+        document.getElementById('profile-name').innerText = profileData.name;
+        document.getElementById('profile-bio').innerText = profileData.bio;
+
+        // Memuat Tautan
+        const linksContainer = document.getElementById('links-container');
+        
+        linksData.forEach(link => {
+            const linkElement = document.createElement('a');
+            linkElement.href = link.url;
+            linkElement.target = "_blank"; // Buka di tab baru
+            linkElement.rel = "noopener noreferrer";
+            linkElement.className = "group flex items-center justify-between w-full bg-white/90 hover:bg-white p-4 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1";
+            
+            linkElement.innerHTML = `
+                <div class="flex items-center flex-1 w-full relative">
+                    <div class="link-icon-container absolute left-0 bg-gray-100 w-10 h-10 flex items-center justify-center rounded-full group-hover:bg-indigo-50 group-hover:text-indigo-600 transition-colors text-gray-700">
+                        <i class="${link.icon} text-lg"></i>
+                    </div>
+                    <span class="font-semibold text-gray-800 text-center w-full px-12">
+                        ${link.title}
+                    </span>
+                </div>
+            `;
+            
+            linksContainer.appendChild(linkElement);
+        });
+    </script>
+</body>
+</html>
